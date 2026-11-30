@@ -549,42 +549,65 @@ $visitTotal = array_sum($siteVisitChart);
             color: var(--olivera-navy);
         }
 
-        /* TOP-RIGHT PROFILE */
+        /* TOP-RIGHT CIRCULAR PROFILE BUTTON */
 
         .admin-profile-label {
             display: flex;
-            flex-direction: column;
-            gap: 8px;
-            background: white;
-            border: 1px solid var(--olivera-border);
-            border-left: 3px solid var(--olivera-gold);
-            border-radius: 9px;
-            padding: 13px 17px;
-            font-size: 13px;
-            color: var(--olivera-muted);
-            box-shadow: var(--shadow);
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-shrink: 0;
         }
 
-        .admin-profile-label strong {
+        .admin-profile-role {
+            color: var(--olivera-muted);
+            font-size: 12px;
+            line-height: 1.4;
+            text-align: right;
+        }
+
+        .admin-profile-role strong {
+            display: block;
+            margin-top: 3px;
             color: var(--olivera-navy);
+            font-size: 13px;
+            font-weight: 700;
         }
 
         .admin-profile-link {
-            display: inline-block;
-            color: #9a6d16;
-            font-size: 13px;
-            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            flex: 0 0 54px;
+            color: var(--olivera-gold-light);
+            background: var(--olivera-navy);
+            border: 2px solid var(--olivera-gold);
+            border-radius: 50%;
             text-decoration: none;
+            box-shadow: 0 4px 13px rgba(7, 27, 56, 0.16);
+            transition: transform 0.2s ease, background 0.2s ease,
+                        box-shadow 0.2s ease, color 0.2s ease;
+        }
+
+        .admin-profile-link svg {
+            display: block;
+            width: 25px;
+            height: 25px;
+            stroke: currentColor;
         }
 
         .admin-profile-link:hover {
             color: var(--olivera-navy);
-            text-decoration: underline;
+            background: var(--olivera-gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 17px rgba(7, 27, 56, 0.20);
         }
 
         .admin-profile-link:focus-visible {
-            outline: 2px solid var(--olivera-gold);
-            outline-offset: 3px;
+            outline: 3px solid var(--olivera-gold-light);
+            outline-offset: 4px;
         }
 
         /* SECTION HEADINGS */
@@ -901,7 +924,14 @@ $visitTotal = array_sum($siteVisitChart);
             }
 
             .admin-profile-label {
-                width: 100%;
+                width: auto;
+                margin-left: auto;
+            }
+
+            .admin-profile-link {
+                width: 48px;
+                height: 48px;
+                flex-basis: 48px;
             }
 
             .dashboard-cards {
@@ -957,10 +987,12 @@ $visitTotal = array_sum($siteVisitChart);
 
         </div>
 
+        <!-- CIRCULAR MY PROFILE BUTTON -->
+
         <div class="admin-profile-label">
 
-            <div>
-                Role:
+            <div class="admin-profile-role">
+                Signed in as
                 <strong>
                     <?php
                     echo e(
@@ -970,8 +1002,23 @@ $visitTotal = array_sum($siteVisitChart);
                 </strong>
             </div>
 
-            <a href="profile.php" class="admin-profile-link">
-                My Profile →
+            <a
+                href="profile.php"
+                class="admin-profile-link"
+                aria-label="Open My Profile"
+                title="My Profile"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+                </svg>
             </a>
 
         </div>
